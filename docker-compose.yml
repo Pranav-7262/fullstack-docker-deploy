@@ -1,0 +1,27 @@
+version: "3.9"
+services:
+  server:
+    build: ./server
+    container_name: express_server
+    ports:
+      - "3000:3000"
+    networks:
+      - fullStack-net
+    restart: unless-stopped
+
+  client:
+    build: ./client
+    container_name: react_client
+    ports:
+      - "5173:4000"
+    networks:
+      - fullStack-net
+    depends_on:
+      - server
+    restart: unless-stopped
+
+networks:
+  fullStack-net:
+    driver: bridge
+
+# so abobe code is all about creating a docker-compose file for a full stack application with a server and client. The server is built from the ./server directory and runs on port 3000, while the client is built from the ./client directory and runs on port 5173. Both services are connected to a custom network called fullStack-net, and they will automatically restart unless stopped. The client service also depends on the server service, ensuring that the server starts before the client.
